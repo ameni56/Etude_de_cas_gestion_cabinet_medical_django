@@ -1,0 +1,22 @@
+<h2>Liste des médecins</h2>
+
+<ol>
+    {% for doc in docs %}
+    <li>
+        <h3>{{ doc.username }}</h3>
+        <p>Numéro de licence : {{ doc.licence_number }}</p>
+        <p>Téléphone : {{ doc.phone }}</p>
+        <p>Spécialités :</p>
+
+        <ul>
+            {% for speciality in doc.specialities.all %}
+                <li>{{ speciality.name }}</li>
+            {% empty %}
+                <li>Aucune spécialité</li>
+            {% endfor %}
+        </ul>
+    </li>
+    {% empty %}
+        <li>Aucun médecin trouvé.</li>
+    {% endfor %}
+</ol>

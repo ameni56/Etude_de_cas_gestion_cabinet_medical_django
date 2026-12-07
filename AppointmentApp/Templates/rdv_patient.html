@@ -1,0 +1,11 @@
+<div class="appointment-details">
+    <h2>Détails du rendez-vous</h2>
+
+    <p><strong>Patient :</strong> {{ patient.username }}</p>
+    <p><strong>Date du rendez-vous :</strong> {{ rdv.appointment_date | date:'d/m/Y H:i'}}</p>
+    <p><strong>Durée :</strong> {{ rdv.duration_minutes }} minutes</p>
+    <p><strong>Médecin :</strong> {{ rdv.doctor }}</p>
+    <p><strong>Motif :</strong> {{ rdv.reason }}</p>
+    <p><strong>Prescription :</strong> {{ rdv.prescription }}</p>
+    <p><strong>Statut :</strong> {{ rdv.get_status_display }}</p>
+</div>

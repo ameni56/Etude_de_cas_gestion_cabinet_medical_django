@@ -1,0 +1,23 @@
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Patient</th>
+        <th>Date</th>
+        <th>Durée</th>
+        <th>Médecin</th>
+        <th>Statut</th>
+        <th>Motif</th>
+        <th>Prescription</th>
+    </tr>
+
+    {% for rdv in rdvs %}
+    <tr>
+        <td>{{ rdv.patient.username }}</td>
+        <td>{{ rdv.appointment_date|date:'d/m/Y H:i' }}</td>
+        <td>{{ rdv.duration_minutes }} min</td>
+        <td>{{ rdv.doctor }}</td>
+        <td>{{ rdv.get_status_display }}</td>
+        <td>{{ rdv.reason }}</td>
+        <td>{{ rdv.prescription }}</td>
+    </tr>
+    {% endfor %}
+</table>

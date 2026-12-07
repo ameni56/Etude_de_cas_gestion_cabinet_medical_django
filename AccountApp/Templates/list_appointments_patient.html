@@ -1,0 +1,27 @@
+<h2>Rendez-vous de {{ patient.username }}</h2>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>N°</th>
+        <th>Date du rendez-vous</th>
+        <th>Durée</th>
+        <th>Action</th>
+    </tr>
+
+    {% for rdv in appointments %}
+    <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ rdv.appointment_date|date:'d/m/Y H:i' }}</td>
+        <td>{{ rdv.duration_minutes }} minutes</td>
+        <td>
+            <a href="{% url 'details_rdv' rdv.id rdv.patient.id %}">
+                Voir les détails
+            </a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4">Aucun rendez-vous disponible.</td>
+    </tr>
+    {% endfor %}
+</table>
