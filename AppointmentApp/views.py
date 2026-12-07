@@ -24,3 +24,16 @@ def AppointmentPatient(request,id_rdv,id_patient):
     except AppointmentApp.DoesNotExist:
         raise Http404
     return render(request,'rdv_patient.html',context)
+STATUS_LIST={
+    'en-attente':AppointmentApp.Status.PENDING,
+    'confirme':AppointmentApp.Status.CONFIRMED,
+    'annule':AppointmentApp.Status.CANCELLED
+}
+def ListAppointmentByStatus(request,status):
+    status_update=STATUS_LIST[status]
+    appointments=AppointmentApp.objects.filter(status=status_update)
+    context={
+        'appointments':appointments
+    }
+    
+    return render(request,'list_appointments_by_status.html',context)

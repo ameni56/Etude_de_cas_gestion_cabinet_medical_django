@@ -6,6 +6,14 @@
     <p><strong>Durée :</strong> {{ rdv.duration_minutes }} minutes</p>
     <p><strong>Médecin :</strong> {{ rdv.doctor }}</p>
     <p><strong>Motif :</strong> {{ rdv.reason }}</p>
-    <p><strong>Prescription :</strong> {{ rdv.prescription }}</p>
+    <p>Ordonnance :
+    {% if rdv.prescription %}
+        <a href="{{ rdv.prescription.url }}" target="_blank">
+            Télécharger l'ordonnance
+        </a>
+    {% else %}
+        Aucune ordonnance
+    {% endif %}
+</p>
     <p><strong>Statut :</strong> {{ rdv.get_status_display }}</p>
 </div>
