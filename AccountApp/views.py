@@ -1,5 +1,6 @@
 from django.shortcuts import render,get_object_or_404
 from .models import *
+from django.views.generic import ListView,UpdateView
 # Create your views here.
 def ListDoctor(request):
     doctors=Doctor.objects.all()
@@ -22,3 +23,16 @@ def ListAppointment_Patient(request,id_patient):
     }
     return render(request,'list_appointments_patient.html',
     context)
+
+#Generic-Based Views
+class list_doctors_generic(ListView):
+    model=Doctor
+    template_name='list_doctors.html'
+    context_object_name='docs'
+
+class list_patients_generic(ListView):
+    model=Patient
+    template_name="list_patients.html"
+    context_object_name="patients"
+
+

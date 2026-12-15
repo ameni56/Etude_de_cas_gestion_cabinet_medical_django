@@ -18,6 +18,32 @@
                 Voir les détails
             </a>
         </td>
+         <td>
+        {% if rdv.status == 'PENDING' %}
+            <a href="{% url 'update_rdv' rdv.id %}">
+                Modifier
+            </a>
+        {% else %}
+            Modification impossible
+        {% endif %}
+    </td>
+    <td>
+    <form method="POST" action="{% url 'annuler_rdv' rdv.id %}">
+        {% csrf_token %}
+
+        {% if rdv.status == 'CANCELLED' %}
+            <button type="button" disabled>Annuler</button>
+        {% else %}
+            <button type="submit">Annuler</button>
+        {% endif %}
+    </form>
+</td>
+<td>
+<a href="{% url 'delete_rdv' rdv.id %}">
+    Supprimer
+</a>
+</td>
+
     </tr>
     {% empty %}
     <tr>

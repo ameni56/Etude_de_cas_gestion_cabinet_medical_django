@@ -1,0 +1,10 @@
+
+<h2>Prendre un rendez-vous</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {{ form}}
+
+    <button type="submit">Enregistrer</button>
+</form>

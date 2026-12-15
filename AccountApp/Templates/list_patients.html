@@ -18,6 +18,11 @@
         <td>
             <a href="{% url 'mes_rdv' pat.id %}">Voir les rendez-vous</a>
         </td>
+        <td>
+         <a href="{% url 'prendre_rdv' pat.id %}">
+    Prendre un rendez-vous
+</a>
+        </td>
     </tr>
     {% empty %}
     <tr>
